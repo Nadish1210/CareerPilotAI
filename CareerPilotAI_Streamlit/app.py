@@ -159,13 +159,6 @@ def render_auth():
             unsafe_allow_html=True,
         )
 
-        if db.is_memory:
-            st.info(
-                f"**Demo Mode (In-Memory Database)** — Supabase key not configured yet. "
-                f"Default Admin login: username **`{settings.admin_username}`**, "
-                f"password **`{settings.admin_password}`**."
-            )
-
         tab_login, tab_signup = st.tabs(["Sign In", "Create Account"])
 
         with tab_login:
