@@ -27,7 +27,7 @@ class Settings:
     jwt_secret: str = "careerpilot-change-me-in-secrets"
     encryption_key: str = ""
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.0-flash"
+    gemini_model: str = "gemini-3.8-flash"
     use_memory_db: bool = False
     max_upload_mb: int = 10
     admin_username: str = "admin"
@@ -52,7 +52,7 @@ def get_settings() -> Settings:
         jwt_secret=_get_secret("JWT_SECRET", "careerpilot-change-me-in-secrets").strip(),
         encryption_key=_get_secret("ENCRYPTION_KEY", "").strip(),
         gemini_api_key=_get_secret("GEMINI_API_KEY", "").strip(),
-        gemini_model=_get_secret("GEMINI_MODEL", "gemini-2.0-flash").strip(),
+        gemini_model=_get_secret("GEMINI_MODEL", "gemini-3.8-flash").strip(),
         use_memory_db=use_memory,
         max_upload_mb=max_mb,
         admin_username=_get_secret("ADMIN_USERNAME", "admin").strip(),

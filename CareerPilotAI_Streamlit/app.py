@@ -853,10 +853,14 @@ def render_admin():
         ai_s = get_ai_settings()
         with st.form("ai_settings_form"):
             enabled = st.checkbox("Enable AI Assistant & AI CV Parsing", value=bool(ai_s.get("enabled", False)))
+            cur_model = ai_s.get("model") or "gemini-3.8-flash"
+            model_options = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
+            if cur_model not in model_options:
+                model_options.insert(0, cur_model)
             model = st.selectbox(
                 "Gemini Model",
-                options=["gemini-2.0-flash", "gemini-2.5-flash", "gemini-1.5-flash", "gemini-1.5-pro"],
-                index=0 if ai_s.get("model") not in ("gemini-2.0-flash", "gemini-2.5-flash", "gemini-1.5-flash", "gemini-1.5-pro") else ["gemini-2.0-flash", "gemini-2.5-flash", "gemini-1.5-flash", "gemini-1.5-pro"].index(ai_s.get("model")),
+                options=model_options,
+                index=model_options.index(cur_model),
             )
             new_key = st.text_input("Gemini API Key (leave blank to keep current)", type="password")
             limit = st.number_input("Daily limit per user", min_value=1, max_value=1000, value=int(ai_s.get("daily_limit_per_user") or 50))

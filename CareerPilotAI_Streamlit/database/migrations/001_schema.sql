@@ -103,7 +103,7 @@ create index if not exists ai_messages_conv_idx on ai_messages(conversation_id, 
 create table if not exists ai_settings (
   id int primary key default 1 check (id = 1),
   provider text not null default 'gemini',
-  model text not null default 'gemini-2.0-flash',
+  model text not null default 'gemini-3.8-flash',
   api_key_encrypted text,
   enabled boolean not null default false,
   system_instructions text not null default 'You are CareerPilot AI, a professional career coach. Use the tools to read the user''s real CV before answering. Be concise, specific and honest.',
