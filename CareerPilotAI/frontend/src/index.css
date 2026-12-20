@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body { @apply bg-navy-900 text-slate-200 font-sans antialiased; }
+:focus-visible { outline: 2px solid #34d399; outline-offset: 2px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply bg-emerald-500 text-navy-950 hover:bg-emerald-400 hover:shadow-[0_0_24px_-4px_rgba(52,211,153,.6)] active:bg-teal-500; }
+  .btn-ghost { @apply bg-navy-700 text-slate-200 hover:bg-navy-600 active:bg-emerald-600 active:text-white; }
+  .btn-danger { @apply bg-red-500/10 text-red-300 hover:bg-red-500/20 active:bg-red-500 active:text-white; }
+  .input { @apply w-full rounded-lg border border-navy-600 bg-navy-950/60 px-3 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-colors hover:border-slate-500 focus:border-emerald-500 focus:outline-none; }
+  .label { @apply mb-1 block text-xs font-medium text-slate-400; }
+  .card { @apply rounded-xl border border-navy-700 bg-navy-800/70 p-5; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* A4 preview: 210x297mm at 96dpi = 794x1123px. Dashed lines mark page breaks. */
+.a4 { width: 794px; min-height: 1123px; background: #fff; color: #0f172a; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,.4);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 1121px, #cbd5e1 1121px, #cbd5e1 1123px); }
