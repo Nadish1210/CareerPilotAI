@@ -1,7 +1,0 @@
-{
-  "appId": "com.careerpilot.ai",
-  "appName": "CareerPilot AI",
-  "webDir": "../frontend/dist",
-  "backgroundColor": "#08131f",
-  "android": { "allowMixedContent": false }
-}
