@@ -136,7 +136,7 @@ def _run_tool(name, args, user_id):
 
 def chat(user_id: str, history: list[dict], message: str) -> str:
     s, key = _check_ready(user_id)
-    model = s.get("model") or get_settings().gemini_model or "gemini-3.8-flash"
+    model = s.get("model") or get_settings().gemini_model or "gemini-3.5-flash-lite"
     sys_inst = s.get("system_instructions") or "You are CareerPilot AI, a helpful career coach and CV expert."
     contents = [
         {"role": "user" if m["role"] == "user" else "model", "parts": [{"text": m["content"]}]}
@@ -178,7 +178,7 @@ def chat(user_id: str, history: list[dict], message: str) -> str:
 
 def generate_json(user_id: str, prompt: str) -> dict:
     s, key = _check_ready(user_id)
-    model = s.get("model") or get_settings().gemini_model or "gemini-3.8-flash"
+    model = s.get("model") or get_settings().gemini_model or "gemini-3.5-flash-lite"
     try:
         data = _call(
             model,

@@ -205,7 +205,7 @@ class MemoryDB:
             {
                 "id": 1,
                 "enabled": bool(s.gemini_api_key),
-                "model": s.gemini_model or "gemini-3.8-flash",
+                "model": s.gemini_model or "gemini-3.5-flash-lite",
                 "api_key_encrypted": api_key_enc,
                 "system_instructions": DEFAULT_SYSTEM_INSTRUCTIONS,
                 "daily_limit_per_user": 50,

@@ -853,8 +853,8 @@ def render_admin():
         ai_s = get_ai_settings()
         with st.form("ai_settings_form"):
             enabled = st.checkbox("Enable AI Assistant & AI CV Parsing", value=bool(ai_s.get("enabled", False)))
-            cur_model = ai_s.get("model") or "gemini-3.8-flash"
-            model_options = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
+            cur_model = ai_s.get("model") or "gemini-3.5-flash-lite"
+            model_options = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
             if cur_model not in model_options:
                 model_options.insert(0, cur_model)
             model = st.selectbox(
